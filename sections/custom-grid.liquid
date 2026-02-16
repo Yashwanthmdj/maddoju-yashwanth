@@ -1,0 +1,460 @@
+<section class="custom-grid">
+
+  <div class="grid-wrapper">
+    <h2 class="grid-heading">
+      {{ section.settings.heading }}
+    </h2>
+
+    <div class="grid-container">
+      {% for block in section.blocks %}
+        {% assign product = block.settings.product %}
+        {% if product != blank %}
+          <div class="grid-item" data-handle="{{ product.handle }}">
+            <img 
+              src="{{ product.featured_image | image_url: width: 600 }}"
+              alt="{{ product.title }}">
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- PRODUCT POPUP -->
+  <div id="product-popup" class="popup-overlay">
+    <div class="popup-content">
+      <span class="close-popup">&times;</span>
+
+      <div class="popup-left">
+        <img id="popup-image" src="" alt="">
+      </div>
+
+      <div class="popup-right">
+        <h2 id="popup-title"></h2>
+        <p id="popup-price"></p>
+        <div id="popup-description"></div>
+        <div id="popup-variants"></div>
+        <button id="add-to-cart-btn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<style>
+
+/* ================= GRID ================= */
+
+.custom-grid {
+  padding: 60px 20px;
+}
+
+.grid-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.grid-heading {
+  font-size: 32px;
+  margin-bottom: 40px;
+  font-weight: 600;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.grid-item {
+  cursor: pointer;
+}
+
+.grid-item img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: 0.3s ease;
+}
+
+.grid-item img:hover {
+  transform: scale(1.03);
+}
+
+/* ================= POPUP ================= */
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  animation: fadeIn 0.3s ease;
+}
+
+.popup-content {
+  background: #fff;
+  width: 92%;
+  max-width: 950px;
+  display: flex;
+  align-items: flex-start;
+  gap: 50px;
+  padding: 50px;
+  border-radius: 20px;
+  position: relative;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+  animation: scaleIn 0.3s ease;
+}
+
+.popup-left img {
+  width: 320px;
+  border-radius: 16px;
+}
+
+.popup-right {
+  flex: 1;
+}
+
+#popup-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+#popup-price {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+#popup-description {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+#popup-variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 420px;
+  margin-bottom: 25px;
+}
+
+#popup-variants button {
+  padding: 8px 16px;
+  border: 1px solid #e5e5e5;
+  background: #f8f8f8;
+  font-size: 13px;
+  cursor: pointer;
+  border-radius: 50px;
+  transition: 0.2s ease;
+}
+
+#popup-variants button:hover,
+#popup-variants button.active {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+#add-to-cart-btn {
+  width: 100%;
+  max-width: 420px;
+  background: #000;
+  color: #fff;
+  padding: 14px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 50px;
+  transition: 0.2s ease;
+}
+
+#add-to-cart-btn:hover {
+  background: #111;
+  transform: translateY(-2px);
+}
+
+.close-popup {
+  position: absolute;
+  right: 25px;
+  top: 25px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .grid-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .popup-content {
+    flex-direction: column;
+    padding: 30px;
+    gap: 30px;
+  }
+
+  .popup-left img {
+    width: 100%;
+  }
+}
+
+/* COLOR TOGGLE */
+.color-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.color-options button {
+  padding: 8px 16px;
+  border: 1px solid #ddd;
+  background: #f5f5f5;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.color-options button.active,
+.color-options button:hover {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+/* SIZE DROPDOWN */
+#popup-variants select {
+  padding: 10px;
+  width: 200px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #fff;
+}
+
+
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const popup = document.getElementById("product-popup");
+  const popupImage = document.getElementById("popup-image");
+  const popupTitle = document.getElementById("popup-title");
+  const popupPrice = document.getElementById("popup-price");
+  const popupDescription = document.getElementById("popup-description");
+  const popupVariants = document.getElementById("popup-variants");
+  const addToCartBtn = document.getElementById("add-to-cart-btn");
+  const closePopup = document.querySelector(".close-popup");
+
+  let selectedVariantId = null;
+
+  document.querySelectorAll(".grid-item").forEach(item => {
+    item.addEventListener("click", function () {
+
+      const handle = this.dataset.handle;
+
+      fetch(`/products/${handle}.js`)
+        .then(res => res.json())
+        .then(product => {
+
+          popup.style.display = "flex";
+          selectedVariantId = null;
+
+          popupImage.src = product.images[0];
+          popupTitle.textContent = product.title;
+          popupPrice.textContent = "$" + (product.price / 100).toFixed(2);
+          popupDescription.innerHTML = product.description;
+
+          popupVariants.innerHTML = "";
+
+          product.variants.forEach((variant, index) => {
+
+           popupVariants.innerHTML = "";
+selectedVariantId = null;
+
+let selectedOptions = {};
+
+product.options.forEach(option => {
+
+  const optionWrapper = document.createElement("div");
+  optionWrapper.style.marginBottom = "20px";
+
+  const label = document.createElement("div");
+  label.style.fontWeight = "600";
+  label.style.marginBottom = "8px";
+  label.textContent = option.name;
+
+  optionWrapper.appendChild(label);
+
+  // COLOR → Toggle Buttons
+  if (option.name.toLowerCase() === "color") {
+
+    const colorContainer = document.createElement("div");
+    colorContainer.className = "color-options";
+
+    option.values.forEach(value => {
+
+      const btn = document.createElement("button");
+      btn.textContent = value;
+
+      btn.addEventListener("click", function () {
+        selectedOptions[option.name] = value;
+
+        document.querySelectorAll(".color-options button")
+          .forEach(b => b.classList.remove("active"));
+
+        btn.classList.add("active");
+
+        updateVariant();
+      });
+
+      colorContainer.appendChild(btn);
+    });
+
+    optionWrapper.appendChild(colorContainer);
+  }
+
+  // SIZE → Dropdown
+  else if (option.name.toLowerCase() === "size") {
+
+    const select = document.createElement("select");
+    select.innerHTML = `<option value="">Choose your size</option>`;
+
+    option.values.forEach(value => {
+      const opt = document.createElement("option");
+      opt.value = value;
+      opt.textContent = value;
+      select.appendChild(opt);
+    });
+
+    select.addEventListener("change", function () {
+      selectedOptions[option.name] = this.value;
+      updateVariant();
+    });
+
+    optionWrapper.appendChild(select);
+  }
+
+  popupVariants.appendChild(optionWrapper);
+});
+
+function updateVariant() {
+
+  const matchedVariant = product.variants.find(variant => {
+    return variant.options.every((opt, i) => {
+      return selectedOptions[product.options[i].name] === opt;
+    });
+  });
+
+  if (matchedVariant) {
+    selectedVariantId = matchedVariant.id;
+    popupPrice.textContent = "$" + (matchedVariant.price / 100).toFixed(2);
+  }
+}
+
+          });
+
+        });
+
+    });
+  });
+
+  closePopup.addEventListener("click", function () {
+    popup.style.display = "none";
+  });
+
+  popup.addEventListener("click", function (e) {
+    if (e.target === popup) {
+      popup.style.display = "none";
+    }
+  });
+
+  addToCartBtn.addEventListener("click", function () {
+
+  if (!selectedVariantId) {
+    alert("Please select a variant");
+    return;
+  }
+
+  fetch('/cart/add.js', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify({
+      id: selectedVariantId,
+      quantity: 1
+    })
+  })
+  .then(response => {
+    if (!response.ok) {
+      throw new Error("Cart error");
+    }
+    return response.json();
+  })
+  .then(data => {
+    console.log("Added to cart:", data);
+    popup.style.display = "none";
+
+    // OPTIONAL: open cart drawer automatically
+    document.dispatchEvent(new Event('cart:refresh'));
+  })
+  .catch(error => {
+    console.error("Error:", error);
+    alert("There was an error adding to cart.");
+  });
+
+});
+
+
+});
+</script>
+
+{% schema %}
+{
+  "name": "Custom Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Tisso Vision in the Wild"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select product"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Custom Grid"
+    }
+  ]
+}
+{% endschema %}

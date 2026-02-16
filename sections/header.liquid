@@ -1,0 +1,211 @@
+<div class="top-header">
+  <div class="top-header-inner">
+
+    <!-- MOBILE MENU ICON -->
+    <div class="mobile-menu-icon" id="mobileMenuBtn">
+      ☰
+    </div>
+
+    <!-- LOGO -->
+    <div class="top-left">
+      TISSO VISON
+    </div>
+
+    <!-- DESKTOP CENTER TEXT -->
+    <div class="top-center">
+      Find the ideal gift for your loved ones.
+    </div>
+
+    <!-- DESKTOP RIGHT BUTTON -->
+    <div class="header-right">
+      <button type="button" class="choose-gift-btn" id="chooseGiftBtn">
+        CHOOSE GIFT →
+      </button>
+    </div>
+
+    <!-- DROPDOWN COMPONENTS -->
+    <div class="gift-dropdown" id="giftDropdown">
+      <a href="#" class="btn-primary">
+        SHOP NOW <span class="arrow">→</span>
+      </a>
+
+      <a href="#" class="btn-secondary">
+        SHOP NOW <span class="arrow">→</span>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<style>
+
+/* =========================
+   BASE HEADER
+========================= */
+
+.top-header {
+  background: #fff;
+  padding: 14px 20px;
+  border-bottom: 1px solid #eee;
+  position: relative;
+  z-index: 9999;
+}
+
+.top-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  position: relative;
+}
+
+/* LOGO */
+.top-left {
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* CENTER TEXT */
+.top-center {
+  font-size: 14px;
+  text-align: center;
+}
+
+/* RIGHT BUTTON */
+.header-right {
+  text-align: right;
+}
+
+.choose-gift-btn {
+  background: #ffe600;
+  border: none;
+  padding: 12px 24px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* MOBILE MENU ICON */
+.mobile-menu-icon {
+  font-size: 22px;
+  cursor: pointer;
+  display: none;
+}
+
+/* =========================
+   DROPDOWN
+========================= */
+
+.gift-dropdown {
+  position: absolute;
+  right: 20px;
+  top: 70px;
+  background: #fff;
+  padding: 20px;
+  display: none;
+  flex-direction: column;
+  gap: 15px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  border-radius: 8px;
+  min-width: 220px;
+  z-index: 9999;
+}
+
+.gift-dropdown.active {
+  display: flex;
+}
+
+/* BUTTON STYLES */
+
+.btn-primary {
+  background: #000;
+  color: #fff;
+  padding: 12px 20px;
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-secondary {
+  background: #ffe600;
+  color: #000;
+  padding: 12px 20px;
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.arrow {
+  transition: transform 0.2s ease;
+}
+
+.btn-primary:hover .arrow,
+.btn-secondary:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+  .top-header-inner {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .mobile-menu-icon {
+    display: block;
+  }
+
+  .top-center,
+  .header-right {
+    display: none;
+  }
+
+  .top-left {
+    text-align: center;
+  }
+
+  .gift-dropdown {
+    right: 10px;
+    top: 60px;
+    width: 90%;
+  }
+
+}
+
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const chooseBtn = document.getElementById("chooseGiftBtn");
+  const mobileBtn = document.getElementById("mobileMenuBtn");
+  const dropdown = document.getElementById("giftDropdown");
+
+  function toggleDropdown(e) {
+    e.stopPropagation();
+    dropdown.classList.toggle("active");
+  }
+
+  if (chooseBtn) {
+    chooseBtn.addEventListener("click", toggleDropdown);
+  }
+
+  if (mobileBtn) {
+    mobileBtn.addEventListener("click", toggleDropdown);
+  }
+
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".top-header")) {
+      dropdown.classList.remove("active");
+    }
+  });
+
+});
+</script>

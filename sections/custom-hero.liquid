@@ -1,0 +1,116 @@
+<section class="custom-hero">
+
+  <div class="hero-content">
+    <h1>The Gift Guide</h1>
+    <p>
+      Discover Joy. Your Ultimate Holiday Gift Destination.
+    </p>
+  </div>
+
+  <a href="/collections/all" class="hero-btn">SHOP NOW →</a>
+
+</section>
+
+<style>
+/* ================= DESKTOP ================= */
+
+.custom-hero {
+  background-image: url('https://cdn.shopify.com/s/files/1/0816/7863/1168/files/Group_1000008197.png?v=1771147139');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 600px;
+  position: relative;
+}
+
+.hero-content {
+  position: absolute;
+  bottom: 140px;
+  left: 60px;
+  max-width: 500px;
+}
+
+.custom-hero h1 {
+  font-size: 48px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.custom-hero p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.hero-btn {
+  position: absolute;
+  bottom: 60px;
+  left: 60px;
+  display: inline-block;
+  background: #000;
+  color: #fff;
+  padding: 14px 28px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+
+  .custom-hero {
+    background: #fff;
+    height: auto;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .hero-content {
+    position: static;
+    max-width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .custom-hero h1 {
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+
+  .custom-hero p {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  /* Center Image */
+  .custom-hero::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 240px;
+    background-image: url('https://cdn.shopify.com/s/files/1/0816/7863/1168/files/Frame.png?v=1771258244');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin: 10px 0 25px 0;
+  }
+
+  /* Button below image */
+  .hero-btn {
+    position: static;
+    display: inline-block;
+    padding: 12px 22px;
+    font-size: 14px;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Custom Hero",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Custom Hero"
+    }
+  ]
+}
+{% endschema %}

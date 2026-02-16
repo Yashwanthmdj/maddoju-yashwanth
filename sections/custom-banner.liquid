@@ -1,0 +1,105 @@
+<section class="custom-banner">
+  <div class="custom-banner__content">
+    <h1>{{ section.settings.heading }}</h1>
+    <p>{{ section.settings.subheading }}</p>
+    <a href="{{ section.settings.button_link }}" class="custom-banner__button">
+      {{ section.settings.button_text }}
+    </a>
+  </div>
+</section>
+
+<style>
+.custom-banner {
+  background-color: #f8f8f8;
+  padding: 120px 20px;
+  text-align: center;
+}
+
+.custom-banner__content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.custom-banner__content h1 {
+  font-size: 56px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.custom-banner__content p {
+  font-size: 20px;
+  margin-bottom: 40px;
+  color: #555;
+}
+
+.custom-banner__button {
+  display: inline-block;
+  background-color: #000;
+  color: #fff;
+  padding: 14px 40px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.custom-banner__button:hover {
+  background-color: #333;
+  transform: translateY(-3px);
+}
+
+@media screen and (max-width: 768px) {
+  .custom-banner {
+    padding: 80px 15px;
+  }
+
+  .custom-banner__content h1 {
+    font-size: 32px;
+  }
+
+  .custom-banner__content p {
+    font-size: 16px;
+  }
+
+  .custom-banner__button {
+    padding: 12px 25px;
+    font-size: 14px;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Custom Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Welcome to Our Store"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Shop the best products here"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Banner"
+    }
+  ]
+}
+{% endschema %}
